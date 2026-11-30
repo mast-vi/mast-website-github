@@ -117,7 +117,7 @@ export async function createShowroom(section,machines,captions){
         const namedMetal=/AISI|ACCIAIO|MICROPALLINATURA|SemiPolished|AL6082|ZINCATURA|\bSB\b/i.test(mat.name);
         const neutralMetal=mat.color&&hsl.s<.10&&hsl.l>.15&&hsl.l<.92&&!/NERO|SmoothBlack|NBR|BIANCO|Default/i.test(mat.name);
 
-        if(namedMetal || neutralMetal){
+        if((namedMetal || neutralMetal) && !mat.transparent && !(mat.transmission > 0) && !/TRASPARENTE|POLICARBONATO|GLASS/i.test(mat.name)){
           if(mat.isMeshStandardMaterial || mat.isMeshPhysicalMaterial){
             // FISICA ACCIAIO MICROPALLINATO:
             mat.metalness = 0.92;
@@ -166,7 +166,9 @@ export async function createShowroom(section,machines,captions){
       .to(section.querySelector('.showroom-heading'),{autoAlpha:0,duration:.3},.6)
       .to(pose,{z:5.2,tx:machines[0].position[0]*.28,ty:1.2,duration:1.2,ease:'power1.inOut'},.25);
     machines.forEach((m,i)=>{const start=1.45+i*3;
-      if(i)timeline.to(captions[i-1],{autoAlpha:0,y:20,duration:.25},start-.25);
+      if(i){timeline.to(captions[i-1],{autoAlpha:0,y:20,duration:.25},start-.25);
+        timeline.to(section.querySelector('.showroom-shade'),{opacity:0,duration:.25},start-.25);}
+      timeline.set(section.querySelector('.showroom-shade'),{attr:{'data-side':m.side}},start+1.65);
       timeline.to(pose,{...finalPose(m),duration:1.85,ease:'power1.inOut'},start)
         .to(captions[i],{autoAlpha:1,y:0,duration:.4},start+1.7)
         .to(section.querySelector('.showroom-shade'),{opacity:1,duration:.4},start+1.65)
