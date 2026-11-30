@@ -34,7 +34,7 @@ export async function createShowroom(section,machines,captions){
   renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
   renderer.outputColorSpace=THREE.SRGBColorSpace;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure=1.0;
+  renderer.toneMappingExposure=0.88;
   renderer.shadowMap.enabled=true;
   renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   host.append(renderer.domElement);
@@ -70,8 +70,8 @@ export async function createShowroom(section,machines,captions){
   shadow.rotation.x=-Math.PI/2;shadow.position.set(0,.006,-2);shadow.receiveShadow=true;scene.add(shadow);
 
   // Luci calibrate per esaltare le superfici micropallinate (morbide e graduate)
-  scene.add(new THREE.HemisphereLight(0xffffff,0x7d858c,.65));
-  const key=new THREE.DirectionalLight(0xffffff,1.3);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x7d858c,.48));
+  const key=new THREE.DirectionalLight(0xffffff,1.05);
   key.position.set(-3,4.6,4);
   key.castShadow=true;
   key.shadow.mapSize.set(2048,2048);
@@ -114,22 +114,22 @@ export async function createShowroom(section,machines,captions){
         if(mat.color) mat.color.getHSL(hsl);
 
         // Rileva solo le parti metalliche (acciaio inox)
-        const namedMetal=/AISI|ACCIAIO|MICROPALLINATURA|SemiPolished|AL6082|ZINCATURA|\bSB\b/i.test(mat.name);
+        const namedMetal=/AISI|ACCIAIO|MICROPALLINATURA|SemiPolished|AL60[168][028]|ZINCATURA|\bSB\b/i.test(mat.name);
         const neutralMetal=mat.color&&hsl.s<.10&&hsl.l>.15&&hsl.l<.92&&!/NERO|SmoothBlack|NBR|BIANCO|Default/i.test(mat.name);
 
         if((namedMetal || neutralMetal) && !mat.transparent && !(mat.transmission > 0) && !/TRASPARENTE|POLICARBONATO|GLASS/i.test(mat.name)){
           if(mat.isMeshStandardMaterial || mat.isMeshPhysicalMaterial){
             // FISICA ACCIAIO MICROPALLINATO:
             mat.metalness = 0.92;
-            mat.roughness = 0.52; // Opacità serica, addio riflessi a specchio da plastica
-            mat.envMapIntensity = 1.35;
+            mat.roughness = 0.58; // Opacità serica, addio riflessi a specchio da plastica
+            mat.envMapIntensity = 0.85;
             // Applica la micro-trama granulare delle sfere
             mat.normalMap = microNormalMap;
             mat.normalScale = new THREE.Vector2(0.4, 0.4);
           }
           if(mat.color){
             // Tonalità argento-perla tipica dell'Inox micropallinato alimentare
-            mat.color.setRGB(0.82, 0.84, 0.86);
+            mat.color.setRGB(0.34, 0.36, 0.38);
           }
         }
         // Il blu, il rosso delle ruote e il verde rimangono invariati

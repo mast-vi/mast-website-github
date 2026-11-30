@@ -4,13 +4,13 @@
   // Add records here to place future products on either side of the room.
   const machines = [{ id:'dm40', name:'Dosatrice DM-40', category:'Dosaggio volumetrico',
     description:'Dal liquido agli impasti più corposi. Un dosaggio delicato, anche con prodotti montati e particelle solide.',
-    image:'assets/dm40-new.png', model:'assets/dm40.glb', href:'macchinari/dm-40/',
+    image:'assets/dm40-new.png', model:'assets/dm40.glb?v=15-80a952e2', href:'macchinari/dm-40/',
     side:'left', position:[-3.4,0,-1.5], height:1.447,
     correctionX:0, rotationY:1.95},
     {id:'cannoli', name:'Dosatrice cannoli', category:'Farcitura multiprodotto',
     description:'Farcitura fino a sei cannoli, ciambelle o tartine contemporaneamente, con ciclo semiautomatico e controllo HMI.',
-    image:'assets/dosatrice-cannoli.webp', model:'assets/dosatrice-cannoli.glb', href:'macchinari/dosatrice-cannoli/',
-    side:'right', position:[3.4,0,-4], height:1.513, correctionX:0, rotationY:-0.40}];
+    image:'assets/dosatrice-cannoli.webp', model:'assets/dosatrice-cannoli.glb?v=15-3cdd81c3', href:'macchinari/dosatrice-cannoli/',
+    side:'right', position:[2.9,0,-0.8], height:1.85, correctionX:0, rotationY:-0.40}];
   const captions = machines.map((m,i) => {
     const figure=document.createElement('figure'); figure.className='showroom-machine'; figure.style.order=i*2+1;
     const img=new Image();img.src=m.image;img.alt=m.name;figure.append(img);
@@ -32,7 +32,7 @@
   // The original photograph is reserved for a genuine loading/WebGL failure.
   (async()=>{
     try {
-      const {createShowroom}=await import('./showroom-3d.js?v=14');
+      const {createShowroom}=await import('./showroom-3d.js?v=15');
       await createShowroom(section,machines,captions);
       section.classList.remove('is-loading');
       section.setAttribute('aria-busy','false');
