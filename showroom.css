@@ -62,3 +62,12 @@
 .showroom.is-loading .showroom-room,.showroom.is-loading .showroom-machines,.showroom.is-loading .showroom-captions{display:none}
 .showroom.is-loading .showroom-heading{position:absolute;left:var(--pad);top:110px}
 @media(max-width:700px){.showroom.is-loading .showroom-stage{min-height:640px}}
+
+/* Right-side machine: text and gradient mirror the left-side layout. */
+@media(min-width:701px){
+ .showroom.has-3d .showroom-caption[data-side="right"]{left:var(--pad);right:auto}
+ .showroom-shade[data-side="right"]{background:linear-gradient(90deg,#f2f4f3f5 0%,#f2f4f3ed 18%,#f2f4f399 33%,transparent 53%)}
+}
+.showroom-skip-links{position:absolute;z-index:8;right:var(--pad);bottom:20px;display:flex;flex-wrap:wrap;gap:.4rem;justify-content:flex-end;max-width:calc(100% - 2 * var(--pad))}
+.showroom-skip-links .showroom-skip{position:static}
+@media(max-width:700px){.showroom-skip-links{right:20px;bottom:16px;max-width:calc(100% - 40px)}.showroom-skip-links .showroom-skip{font-size:.75rem;padding:.45rem .6rem}}
